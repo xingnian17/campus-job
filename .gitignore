@@ -1,0 +1,25 @@
+# ===== 前端构建产物与依赖 =====
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/*.local
+
+# ===== 后端构建产物 =====
+backend/target/
+backend/*.log
+backend/upload/
+
+# ===== IDE / 系统文件 =====
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# ===== 环境变量与本地配置 =====
+.env
+.env.*
+*.local
+
+# ===== 工作区元数据（拾风的项目记忆，不属于交付源码）=====
+.workbuddy/

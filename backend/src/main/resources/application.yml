@@ -1,0 +1,42 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: campus-job
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/campus_job?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:123456}
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 10MB
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: null
+
+campus:
+  jwt:
+    # 密钥从环境变量 CAMPUS_JWT_SECRET 读取；未设置时用下面的本地默认值，便于课程演示直接启动
+    secret: ${CAMPUS_JWT_SECRET:campus-job-2026-design-secret-key-please-change}
+    expire-hours: 24
+  upload:
+    # 图片保存目录，相对于后端启动目录
+    dir: ./upload
+  cors:
+    # 允许的前端来源，多个用英文逗号分隔
+    allowed-origins: http://localhost:5173,http://127.0.0.1:5173
+
+logging:
+  level:
+    com.campusjob: info
